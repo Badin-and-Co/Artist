@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piano Artist</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <div class="piano-bg"></div>
+  <div class="blue-glow"></div>
+
+  <!-- MUSIC -->
+  <audio id="pianoMusic" loop>
+    <source src="music/piano.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-top">
+      <h2>PIANO ARTIST</h2>
+
+      <div class="language-switcher">
+        <button class="lang-btn active-lang" onclick="setLanguage('es')">ESP</button>
+        <button class="lang-btn" onclick="setLanguage('en')">ENG</button>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li>
+        <a href="#about" data-es>Quién Soy</a>
+        <a href="#about" data-en>About Me</a>
+      </li>
+
+      <li>
+        <a href="#tracks" data-es>Música</a>
+        <a href="#tracks" data-en>Music</a>
+      </li>
+
+      <li>
+        <a href="#projects" data-es>Trabajos</a>
+        <a href="#projects" data-en>Projects</a>
+      </li>
+
+      <li>
+        <a href="#contact" data-es>Contacto</a>
+        <a href="#contact" data-en>Contact</a>
+      </li>
+
+      <li>
+        <a href="#social">Social Media</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="hero">
+      <h1>Piano Artist</h1>
+      <p class="hero-tagline">Piano • Composer • Live Performer</p>
+
+      <p data-es>
+        Música de piano elegante, profunda y moderna para momentos inolvidables.
+      </p>
+
+      <p data-en>
+        Elegant, emotional, and modern piano music for unforgettable moments.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#tracks" class="btn" data-es>Escuchar Música</a>
+        <a href="#tracks" class="btn" data-en>Listen Now</a>
+
+        <a href="#contact" class="btn secondary" data-es>Contratar</a>
+        <a href="#contact" class="btn secondary" data-en>Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title" data-es>Quién Soy</h2>
+    <h2 class="section-title" data-en>About Me</h2>
+
+    <div class="about">
+      <img src="profile.jpg" alt="Piano Artist" />
+
+      <div>
+        <p data-es>
+          Un artista de piano que combina elegancia, emoción y modernidad en cada presentación.
+          Ideal para bodas, eventos privados, cenas elegantes, experiencias exclusivas y momentos especiales.
+        </p>
+
+        <p data-en>
+          A piano artist who combines elegance, emotion, and modern style in every performance.
+          Perfect for weddings, private events, elegant dinners, exclusive experiences, and special moments.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title" data-es>Trabajos y Proyectos</h2>
+    <h2 class="section-title" data-en>Work and Projects</h2>
+
+    <div class="categories">
+      <button class="category-btn active" onclick="filterVideos('all', this)">All</button>
+      <!-- <button class="category-btn" onclick="filterVideos('weddings', this)">Weddings</button> -->
+      <!-- <button class="category-btn" onclick="filterVideos('events', this)">Events</button> -->
+      <button class="category-btn" onclick="filterVideos('covers', this)">Covers</button>
+      <button class="category-btn" onclick="filterVideos('originals', this)">Originals</button>
+    </div>
+    <div class="video-grid">
+    
+      <!--
+      <div class="video-card" data-category="weddings" onclick="openVideo('videos/video1.mp4')">
+        <video muted autoplay loop playsinline>
+          <source src="videos/video1.mp4" type="video/mp4" />
+        </video>
+        <div class="info">
+          <h3>Wedding Piano</h3>
+        </div>
+      </div>
+
+      <div class="video-card" data-category="events" onclick="openVideo('videos/video2.mp4')">
+        <video muted autoplay loop playsinline>
+          <source src="videos/video2.mp4" type="video/mp4" />
+        </video>
+        <div class="info">
+          <h3>Live Event</h3>
+        </div>
+      </div>
+      -->
+
+      <div class="video-card" data-category="covers" onclick="openVideo('videos/video1.mp4')">
+        <video muted autoplay loop playsinline>
+          <source src="video1.mp4" type="video/mp4" />
+        </video>
+        <div class="info">
+          <h3>Piano Cover</h3>
+        </div>
+      </div>
+
+      <div class="video-card" data-category="originals" onclick="openVideo('videos/video2.mp4')">
+        <video muted autoplay loop playsinline>
+          <source src="video2.mp4" type="video/mp4" />
+        </video>
+        <div class="info">
+          <h3>Original Piece</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- TRACKS -->
+<section id="tracks">
+
+  <h2 class="section-title" data-es>Mi Música</h2>
+  <h2 class="section-title" data-en>My Music</h2>
+
+  <p class="tracks-subtitle" data-es>
+    Escucha algunas de mis grabaciones directamente desde Spotify.
+  </p>
+
+  <p class="tracks-subtitle" data-en>
+    Listen to some of my recordings directly from Spotify.
+  </p>
+
+  <div class="spotify-grid">
+
+    <div class="spotify-card">
+      <div class="spotify-loader"></div>
+
+      <iframe
+        class="spotify-iframe"
+        src="https://open.spotify.com/embed/track/7LgxqqRv26cqEnlab2QM8N?utm_source=generator"
+        width="100%"
+        height="352"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="spotify-card">
+      <div class="spotify-loader"></div>
+
+      <iframe
+        class="spotify-iframe"
+        src="https://open.spotify.com/embed/track/6zCYbsBHZheNFKoLlcsc9J?utm_source=generator"
+        width="100%"
+        height="352"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="spotify-card">
+      <div class="spotify-loader"></div>
+
+      <iframe
+        class="spotify-iframe"
+        src="https://open.spotify.com/embed/track/6s9rB7VBfs1ENbjCi3CynZ?utm_source=generator"
+        width="100%"
+        height="352"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="spotify-card">
+      <div class="spotify-loader"></div>
+
+      <iframe
+        class="spotify-iframe"
+        src="https://open.spotify.com/embed/track/4RRHmJ1RX68kzg6iXHrTSo?utm_source=generator"
+        width="100%"
+        height="352"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title" data-es>Contacto</h2>
+    <h2 class="section-title" data-en>Contact</h2>
+
+    <div class="contact-box">
+      <form id="contactForm" action="YOUR_FORMSPREE_LINK" method="POST">
+        <input type="text" name="name" placeholder="Nombre / Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <textarea name="message" placeholder="Mensaje / Message" required></textarea>
+
+        <button type="submit" class="submit" data-es>Enviar</button>
+        <button type="submit" class="submit" data-en>Send</button>
+      </form>
+
+      <p class="success-message" id="successMessage">
+        Thank you for your submission. We will be in contact soon.
+      </p>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section id="social">
+    <h2 class="section-title">Social Media</h2>
+
+    <div class="socials">
+      <a href="https://instagram.com/" target="_blank">Instagram</a>
+      <a href="https://facebook.com/" target="_blank">Facebook</a>
+      <a href="https://youtube.com/" target="_blank">YouTube</a>
+      <a href="https://open.spotify.com/" target="_blank">Spotify</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Piano Artist</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <button class="close" onclick="closeVideo()">×</button>
+      <video id="modalVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
